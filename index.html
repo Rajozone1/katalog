@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Katalog Rekomendasi Alat Rumah &amp; Kos Praktis</title>
+  <meta name="description" content="Cari kode nomor produk dari video (NO.01 dst.) untuk langsung menuju toko resmi pilihan rating 4.7+">
+  <meta name="theme-color" content="#0f172a">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --badge-bg: #dcfce7;
+      --badge-text: #166534;
+      --winner-bg: #fef9c3;
+      --winner-border: #eab308;
+      --winner-text: #854d0e;
+      --promo-bg: #ffe4e6;
+      --promo-text: #be123c;
+      --shopee: #ea580c;
+      --tiktok: #0f172a;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 14px 52px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      padding: 20px 18px 18px;
+      border-radius: 20px;
+      box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.45);
+      margin-bottom: 12px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 9px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.28;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .search-box {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 6px 0 8px;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      font-size: 15px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      border: 0;
+      background: #e2e8f0;
+      color: #334155;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .clear-btn.show { display: flex; }
+    .pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 8px 0 2px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 2px 10px;
+    }
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sort-select {
+      font-size: 12px;
+      color: #334155;
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 7px;
+      outline: none;
+      font-weight: 600;
+    }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #16a34a;
+      display: inline-block;
+    }
+    .dot.syncing { background: #eab308; }
+    .dot.offline { background: #f97316; }
+    .diag-panel {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .diag-panel.show { display: block; }
+    .diag-title {
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .diag-btn {
+      background: #b45309;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .diag-grid {
+      margin: 6px 0 0;
+      padding-left: 16px;
+    }
+    .diag-warn {
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: #fee2e2;
+      color: #991b1b;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .card:active { transform: scale(0.99); }
+    .card.highlight {
+      border: 2px solid var(--accent);
+      box-shadow: 0 6px 18px -6px rgba(15, 118, 110, 0.35);
+    }
+    .card.winner {
+      border-color: var(--winner-border);
+      background: linear-gradient(180deg, #fffef5 0%, #ffffff 65%);
+    }
+    .card.disabled { opacity: 0.72; }
+    .thumb-wrap {
+      width: 66px;
+      min-width: 66px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .thumb-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: block;
+    }
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      width: 100%;
+      text-align: center;
+      letter-spacing: 0.2px;
+      word-break: break-word;
+      line-height: 1.15;
+    }
+    .badge.mini {
+      padding: 2px 5px;
+      font-size: 10px;
+      border-radius: 6px;
+    }
+    .info {
+      flex: 1;
+      min-width: 0;
+    }
+    .flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+    .flag-winner {
+      background: var(--winner-bg);
+      color: var(--winner-text);
+      border: 1px solid #fde047;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .flag-promo {
+      background: var(--promo-bg);
+      color: var(--promo-text);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .title {
+      font-size: 13.8px;
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+    .sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .chip {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.8px;
+      font-weight: 600;
+    }
+    .rating {
+      color: #b45309;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .price {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 11.8px;
+    }
+    .cta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+      align-items: stretch;
+      min-width: 82px;
+    }
+    .cta {
+      display: block;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 9px;
+      border-radius: 10px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .cta.shopee { background: var(--shopee); }
+    .cta.tiktok { background: var(--tiktok); }
+    .cta.pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 10.8px;
+    }
+    .load-more {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .empty {
+      text-align: center;
+      padding: 30px 18px;
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px dashed #cbd5e1;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-tag" id="siteTag">Katalog Produk Pilihan</div>
+      <h1 id="siteTitle">Rekomendasi Alat Rumah &amp; Kos Praktis</h1>
+      <p id="siteSubtitle">Ketik nomor kode dari video (contoh: 01 atau NO.08) untuk langsung membuka link toko resmi rating 4.7+.</p>
+    </header>
+
+    <section id="diagPanel" class="diag-panel" aria-live="polite"></section>
+
+    <div class="search-box">
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" inputmode="search" placeholder="Cari nomor kode (01, 08) atau nama barang..." autocomplete="off">
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="Hapus pencarian">&times;</button>
+      </div>
+      <div id="pills" class="pills" role="tablist" aria-label="Filter kategori"></div>
+    </div>
+
+    <div class="meta-bar">
+      <span id="countInfo">Memuat katalog...</span>
+      <div class="meta-right">
+        <select id="sortSelect" class="sort-select" aria-label="Urutkan produk">
+          <option value="default">Urutan Rekomendasi</option>
+          <option value="code">Kode NO.01 - Akhir</option>
+          <option value="price_asc">Termurah</option>
+          <option value="rating_desc">Rating Tertinggi</option>
+        </select>
+        <span class="status-dot"><span id="statusDot" class="dot"></span><span id="syncStatus">Siap</span></span>
+      </div>
+    </div>
+
+    <main id="productList" class="list"></main>
+    <button id="loadMoreBtn" class="load-more" type="button" style="display:none;"></button>
+
+    <footer class="footer">
+      <div>Halaman ini memuat tautan afiliasi (tanpa biaya tambahan untuk pembeli).</div>
+      <div>Harga, stok &amp; promo mengikuti halaman toko resmi saat dibuka.</div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PENGATURAN UTAMA (CUKUP EDIT BAGIAN INI 1 KALI SAJA SEBELUM ONLINE)
+    // =========================================================================
+    const CONFIG = {
+      // 1. Identitas Katalog Bio Kamu
+      SITE_TAG: "Katalog Produk Pilihan",
+      SITE_TITLE: "Rekomendasi Alat Rumah & Kos Praktis",
+      SITE_SUBTITLE: "Ketik nomor kode dari video (contoh: 01 atau NO.08) untuk langsung membuka link toko resmi rating 4.7+.",
+      ACCENT_COLOR: "#0f766e", // Ganti kode hex warna tema jika diinginkan
+
+      // 2. Sumber Data Dinamis (Google Sheets CSV Publik ATAU file produk.json)
+      //    PENTING: Publikasikan HANYA 1 tab produk ("03_Radar_20_Produk_Siap"),
+      //    JANGAN pilih "Seluruh dokumen" agar Tab 07_Konfigurasi_Otomasi tetap privat!
+      //    Menu Google Sheets: File > Bagikan > Publikasikan ke web
+      //    Pilih tab "03_Radar_20_Produk_Siap" > Format "Nilai yang dipisahkan koma (.csv)"
+      //    Salin URL berakhiran "output=csv" lalu tempel di dalam tanda kutip di bawah:
+      DATA_SOURCE_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxYJtDeU2-0mTEfycEgYWuzUYmJqIM2M19ufAP9QA6Cq1YrQw0FIMfHAt4_Uo3DoyrXCQVr_HWuN8F/pub?gid=1371056917&single=true&output=csv",
+
+      // 3. Aturan Tampil Otomatis (Mengikuti Perubahan Google Sheets Kamu)
+      //    - "auto": bila sudah ada minimal 1 link asli, link contoh (ganti-link-*)
+      //              otomatis disembunyikan agar pengunjung hanya melihat link aktif.
+      //              Jika semua masih contoh (saat uji awal), semua tetap ditampilkan.
+      //    - Bisa diganti menjadi true (selalu sembunyikan) atau false (selalu tampilkan).
+      HIDE_PLACEHOLDER_LINKS: "auto",
+
+      //    Otomatis sembunyikan produk berstatus "BUANG" dari evaluasi Apps Script
+      //    atau yang kolom opsional "Tampilkan"-nya diisi TIDAK / NONAKTIF / ARSIP / 0
+      AUTO_HIDE_DROPPED: true,
+
+      //    Otomatis sembunyikan produk yang kolom Status Filter Radar-nya "GANTI PRODUK"
+      AUTO_HIDE_FAILED_FILTER: false,
+
+      //    Otomatis taruh produk berstatus "WINNER" paling atas dengan label "Favorit"
+      PIN_WINNERS_FIRST: true,
+
+      // 4. Performa & Penyegaran Otomatis
+      PAGE_SIZE: 40,          // Jumlah kartu awal saat produk sudah banyak (ringan di HP)
+      AUTO_REFRESH_MINUTES: 5 // Tarik ulang otomatis jika tab dibiarkan terbuka
+    };
+
+    // Data cadangan bawaan (hanya tampil bila DATA_SOURCE_URL kosong / belum pernah tersinkron)
+    const FALLBACK_PRODUCTS = [
+  {
+    "id": "P01",
+    "kode": "NO.01",
+    "nama": "Paket 4in1 Sikat Celah Keramik & Rel Jendela Bulu Kaku + Scraper",
+    "niche": "Bersih-bersih sela sempit",
+    "harga": 48000,
+    "rating": 4.9,
+    "link": "https://s.shopee.co.id/ganti-link-p01?sub_id=P01",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P02",
+    "kode": "NO.02",
+    "nama": "Gel & Foam Pembersih Kerak Kamar Mandi Paket 2 Botol + Spons",
+    "niche": "Bersih-bersih sela sempit",
+    "harga": 59000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p02?sub_id=P02",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P03",
+    "kode": "NO.03",
+    "nama": "Pel Mini Portable Peras Otomatis Meja Dapur & Kaca + 2 Refill Busa",
+    "niche": "Bersih-bersih sela sempit",
+    "harga": 52000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p03?sub_id=P03",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P04",
+    "kode": "NO.04",
+    "nama": "Alat Capit Kawat Lentur 1.6m + Bubuk Penghancur Rambut Saluran Air",
+    "niche": "Bersih-bersih sela sempit",
+    "harga": 49000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p04?sub_id=P04",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P05",
+    "kode": "NO.05",
+    "nama": "Sikat Elektrik Putar Tanpa Kabel USB 5 Kepala Sikat Kamar Mandi",
+    "niche": "Bersih-bersih sela sempit",
+    "harga": 85000,
+    "rating": 4.7,
+    "link": "https://s.shopee.co.id/ganti-link-p05?sub_id=P05",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P06",
+    "kode": "NO.06",
+    "nama": "Chopper Manual Tarik 900ml 5 Mata Pisau Stainless Anti Karat",
+    "niche": "Dapur sempit",
+    "harga": 55000,
+    "rating": 4.9,
+    "link": "https://s.shopee.co.id/ganti-link-p06?sub_id=P06",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P07",
+    "kode": "NO.07",
+    "nama": "Rak Wadah Bumbu Dapur Putar 360 Derajat + 6 Toples Kaca Kedap",
+    "niche": "Dapur sempit",
+    "harga": 74000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p07?sub_id=P07",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P08",
+    "kode": "NO.08",
+    "nama": "Paket 200 Lembar Kertas Air Fryer Anti Lengket + Capitan Silikon",
+    "niche": "Dapur sempit",
+    "harga": 50000,
+    "rating": 4.9,
+    "link": "https://s.shopee.co.id/ganti-link-p08?sub_id=P08",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P09",
+    "kode": "NO.09",
+    "nama": "Vacuum Sealer Makanan Mini Portable USB + Bonus 30 Plastik Vacuum",
+    "niche": "Dapur sempit",
+    "harga": 68000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p09?sub_id=P09",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P10",
+    "kode": "NO.10",
+    "nama": "Botol Dispenser Minyak Goreng Kaca 2in1 Spray & Tuang Anti Tumpah",
+    "niche": "Dapur sempit",
+    "harga": 52000,
+    "rating": 4.9,
+    "link": "https://s.shopee.co.id/ganti-link-p10?sub_id=P10",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P11",
+    "kode": "NO.11",
+    "nama": "Rak Kolong Wastafel Dapur 2 Susun Geser Laci Tarik Antilembap",
+    "niche": "Dapur sempit",
+    "harga": 79000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p11?sub_id=P11",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P12",
+    "kode": "NO.12",
+    "nama": "Rak Gantung Lemari 5 Sekat Kain Oxford Tebal + Laci Dalam Lipat",
+    "niche": "Kamar kos sempit",
+    "harga": 56000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p12?sub_id=P12",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P13",
+    "kode": "NO.13",
+    "nama": "Storage Box Baju Lipat Rangka Baja Transparan Paket Isi 2 Pcs (66L)",
+    "niche": "Kamar kos sempit",
+    "harga": 78000,
+    "rating": 4.9,
+    "link": "https://s.shopee.co.id/ganti-link-p13?sub_id=P13",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P14",
+    "kode": "NO.14",
+    "nama": "Gantungan Belakang Pintu Besi Tanpa Paku 7 Kait Kokoh Anti Lecet",
+    "niche": "Kamar kos sempit",
+    "harga": 48000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p14?sub_id=P14",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P15",
+    "kode": "NO.15",
+    "nama": "Lampu Tidur & Belajar LED Tempel Magnet Sensor Gerak Cas USB",
+    "niche": "Kamar kos sempit",
+    "harga": 54000,
+    "rating": 4.9,
+    "link": "https://s.shopee.co.id/ganti-link-p15?sub_id=P15",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P16",
+    "kode": "NO.16",
+    "nama": "Rak Sudut Dinding Kamar Kos & Mandi Tempel Vacuum Tanpa Bor 2 Pcs",
+    "niche": "Kamar kos sempit",
+    "harga": 62000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p16?sub_id=P16",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P17",
+    "kode": "NO.17",
+    "nama": "Paket 3 Box Deterjen Sheet Kertas Cuci Baju Larut Air (Total 90 Lembar)",
+    "niche": "Laundry",
+    "harga": 57000,
+    "rating": 4.9,
+    "link": "https://s.shopee.co.id/ganti-link-p17?sub_id=P17",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P18",
+    "kode": "NO.18",
+    "nama": "Set 6 Kantong Jaring Laundry Mesin Cuci Resleting Pelindung Pakaian",
+    "niche": "Laundry",
+    "harga": 48000,
+    "rating": 4.9,
+    "link": "https://s.shopee.co.id/ganti-link-p18?sub_id=P18",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P19",
+    "kode": "NO.19",
+    "nama": "Paket 2 Botol Bubuk Oxi & Spray Penghilang Noda Kuning Kerah Baju",
+    "niche": "Laundry",
+    "harga": 60000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p19?sub_id=P19",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  },
+  {
+    "id": "P20",
+    "kode": "NO.20",
+    "nama": "Rak Jemuran Lipat Gantung Balkon & Jendela Kos Stainless Anti Angin",
+    "niche": "Laundry",
+    "harga": 75000,
+    "rating": 4.8,
+    "link": "https://s.shopee.co.id/ganti-link-p20?sub_id=P20",
+    "link2": "",
+    "gambar": "",
+    "promo": "",
+    "status": "",
+    "keputusan": "",
+    "tampil": ""
+  }
+];
+
+    // =========================================================================
+    // ENGINE KATALOG DINAMIS (MENDUKUNG CSV , / ; / TAB & JSON)
+    // =========================================================================
+    const CACHE_KEY = "katalog_bio_live_cache_v2";
+    const DIAG_MODE = new URLSearchParams(window.location.search).get("cek") === "1";
+
+    let ALL_PRODUCTS = [];
+    let ACTIVE_NICHE = "Semua";
+    let HIGHLIGHT_QUERY = "";
+    let VISIBLE_LIMIT = CONFIG.PAGE_SIZE;
+    let DIAGNOSTICS = {
+      sourceType: "Data Cadangan",
+      urlWarning: "",
+      lastSync: "-",
+      detectedColumns: "-",
+      rawCount: 0,
+      hiddenCount: 0,
+      shownCount: 0,
+      winnerCount: 0,
+      lastError: ""
+    };
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(raw) {
+      const u = String(raw || "").trim();
+      if (/^https?:\/\//i.test(u)) return u;
+      return "";
+    }
+
+    function isPlaceholderLink(url) {
+      return !url || /ganti-link-/i.test(url) || /contoh-p/i.test(url);
+    }
+
+    function normalizeDataUrl(raw) {
+      const u = String(raw || "").trim();
+      if (!u) return { url: "", warning: "" };
+      if (!/^https?:\/\//i.test(u) && !/^(\.\/|\.\.\/)?[a-zA-Z0-9_\-\/]+\.(csv|json)(\?.*)?$/i.test(u)) {
+        return { url: "", warning: "Format DATA_SOURCE_URL tidak dikenali. Pastikan diawali https:// atau nama file .json/.csv." };
+      }
+      if (/docs\.google\.com\/spreadsheets\/d\/e\/[^/]+\/pubhtml/i.test(u)) {
+        const converted = u.replace(/\/pubhtml/i, "/pub") + (u.includes("?") ? "&" : "?") + "output=csv";
+        return { url: converted, warning: "Info: Link /pubhtml otomatis diubah ke format CSV." };
+      }
+      if (/docs\.google\.com\/spreadsheets\/d\/(?!e\/)[^/]+\/edit/i.test(u)) {
+        return {
+          url: "",
+          warning: "Link yang ditempel adalah link EDIT (/edit). Gunakan File > Bagikan > Publikasikan ke web > pilih 1 tab produk > format .csv (berakhiran output=csv)."
+        };
+      }
+      return { url: u, warning: "" };
+    }
+
+    function parsePriceNumber(raw) {
+      let s = String(raw == null ? "" : raw).trim();
+      if (!s) return 0;
+      s = s.replace(/rp\.?/gi, "").trim();
+      s = s.replace(/[.,]00$/, "");
+      return Number(s.replace(/[^0-9]/g, "")) || 0;
+    }
+
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      if (!n) return "";
+      return "Rp" + n.toLocaleString("id-ID");
+    }
+
+    function getPlatformMeta(url, fallbackLabel) {
+      const lower = String(url || "").toLowerCase();
+      if (lower.includes("shopee") || lower.includes("shp.ee")) {
+        return { label: "Cek Shopee", cls: "shopee" };
+      }
+      if (lower.includes("tiktok") || lower.includes("tokopedia")) {
+        return { label: "Cek TikTok", cls: "tiktok" };
+      }
+      return { label: fallbackLabel || "Cek Produk", cls: "" };
+    }
+
+    function detectDelimiter(text) {
+      const firstLines = text.split(/\r?\n/).slice(0, 6).join("\n");
+      let inQ = false;
+      let commas = 0, semis = 0, tabs = 0;
+      for (let i = 0; i < firstLines.length; i++) {
+        const ch = firstLines[i];
+        if (ch === '"') inQ = !inQ;
+        else if (!inQ) {
+          if (ch === ",") commas++;
+          else if (ch === ";") semis++;
+          else if (ch === "\t") tabs++;
+        }
+      }
+      if (tabs > commas && tabs > semis) return "\t";
+      if (semis > commas) return ";";
+      return ",";
+    }
+
+    function parseCsv(text) {
+      const clean = String(text || "").replace(/^\uFEFF/, "");
+      const delim = detectDelimiter(clean);
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === delim && !inQuotes) {
+          row.push(cell);
+          cell = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cell);
+          if (row.some(c => c.trim() !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      row.push(cell);
+      if (row.some(c => c.trim() !== "")) rows.push(row);
+      return rows;
+    }
+
+    // Prioritaskan kecocokan nama kolom eksak dulu baru substring (hindari salah cocok mis. "id" di dalam "video")
+    function findColIndex(hdr, keywords, excludeWords) {
+      const excludes = excludeWords || [];
+      for (const kw of keywords) {
+        const exact = hdr.findIndex(h => h === kw && !excludes.some(ex => h.includes(ex)));
+        if (exact !== -1) return exact;
+      }
+      for (const kw of keywords) {
+        const idx = hdr.findIndex(h => h.includes(kw) && !excludes.some(ex => h.includes(ex)));
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
+
+    function parseVisibilityFlag(val) {
+      const v = String(val || "").trim().toUpperCase();
+      if (!v) return true;
+      if (["TIDAK", "NO", "FALSE", "0", "HIDE", "HIDDEN", "OFF", "NONAKTIF", "ARSIP", "ARCHIVE", "DRAFT", "STOP", "HAPUS"].includes(v)) {
+        return false;
+      }
+      return true;
+    }
+
+    function mapRowsToProducts(rawText) {
+      const trimmed = String(rawText || "").trim();
+      if (!trimmed) return { items: [], detectedCols: "-" };
+
+      // 1. Dukungan file JSON (produk.json)
+      if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+        const parsedJson = JSON.parse(trimmed);
+        const arr = Array.isArray(parsedJson) ? parsedJson : (parsedJson.products || parsedJson.items || []);
+        const items = arr.map((it, idx) => {
+          const id = String(it.id || it.product_id || it.produk_id || ("ITEM-" + (idx + 1))).trim().toUpperCase();
+          const kode = String(it.kode || it.catalog_code || it.kode_bio || id).trim().toUpperCase();
+          const nama = String(it.nama || it.product_name || it.nama_produk || "").trim();
+          return {
+            id: id,
+            kode: kode,
+            nama: nama,
+            niche: String(it.niche || it.micro_niche || it.kategori || "Pilihan").trim(),
+            harga: parsePriceNumber(it.harga || it.price || 0),
+            rating: parseFloat(String(it.rating || 0).replace(",", ".")) || 0,
+            link: safeUrl(it.link || it.url || it.link_shopee || ""),
+            link2: safeUrl(it.link2 || it.link_tiktok || ""),
+            gambar: safeUrl(it.gambar || it.foto || it.image || it.thumbnail || ""),
+            promo: String(it.promo || it.badge || it.catatan || "").trim(),
+            status: String(it.status || "").trim(),
+            keputusan: String(it.keputusan || it.evaluasi || "").trim(),
+            tampil: it.tampil == null ? "" : String(it.tampil).trim()
+          };
+        }).filter(x => x.nama && x.id !== "TOTAL");
+        return { items: items, detectedCols: "JSON Array (" + items.length + " item)" };
+      }
+
+      // 2. Parser CSV Fleksibel (cocok Tab 03 Google Sheets & kolom tambahan opsional)
+      const rows = parseCsv(trimmed);
+      if (rows.length < 2) return { items: [], detectedCols: "CSV kosong" };
+
+      let headerIdx = -1;
+      for (let i = 0; i < Math.min(rows.length, 10); i++) {
+        const joined = rows[i].join(" ").toLowerCase();
+        if (
+          joined.includes("nama produk") ||
+          joined.includes("product_name") ||
+          joined.includes("id produk") ||
+          joined.includes("kode katalog") ||
+          (joined.includes("nama") && joined.includes("link"))
+        ) {
+          headerIdx = i;
+          break;
+        }
+      }
+      if (headerIdx === -1) headerIdx = 0;
+
+      const hdrRaw = rows[headerIdx].map(h => h.trim());
+      const hdr = hdrRaw.map(h => h.toLowerCase());
+
+      const iId = findColIndex(hdr, ["id produk", "product_id", "produk_id", "id"]);
+      const iNama = findColIndex(hdr, ["nama produk", "product_name", "nama barang", "judul", "produk", "nama", "name"], ["id produk", "produk_id"]);
+      const iNiche = findColIndex(hdr, ["micro-niche", "micro_niche", "niche", "kategori", "category"]);
+      const iHarga = findColIndex(hdr, ["harga jual", "est. harga", "harga", "price"], ["komisi", "margin"]);
+      const iRating = findColIndex(hdr, ["rating toko", "rating"]);
+      const iKode = findColIndex(hdr, ["kode katalog", "kode bio", "catalog_code", "kode", "code"]);
+      const iLink = findColIndex(hdr, ["link affiliate", "link shopee", "link produk", "link utama", "shopee", "url", "link"], ["kode link", "link tiktok", "link 2"]);
+      const iLink2 = findColIndex(hdr, ["link tiktok", "keranjang tiktok", "link 2", "link cadangan", "tiktok"]);
+      const iGambar = findColIndex(hdr, ["foto url", "gambar url", "url gambar", "thumbnail", "gambar", "foto", "image"]);
+      const iPromo = findColIndex(hdr, ["promo", "badge", "label", "diskon", "catatan"]);
+      const iStatus = findColIndex(hdr, ["status filter", "status radar", "status"]);
+      const iKeputusan = findColIndex(hdr, ["keputusan evaluasi", "keputusan", "evaluasi"]);
+      const iTampil = findColIndex(hdr, ["tampilkan", "aktif", "visible", "publish", "tayang"]);
+
+      if (iNama === -1) return { items: [], detectedCols: "Header tidak dikenali: " + hdrRaw.slice(0, 6).join(", ") };
+
+      const colLabels = [];
+      if (iId !== -1) colLabels.push("ID");
+      if (iKode !== -1) colLabels.push("Kode");
+      colLabels.push("Nama");
+      if (iNiche !== -1) colLabels.push("Kategori");
+      if (iHarga !== -1) colLabels.push("Harga");
+      if (iRating !== -1) colLabels.push("Rating");
+      if (iLink !== -1) colLabels.push("Link");
+      if (iLink2 !== -1) colLabels.push("Link2/TikTok");
+      if (iGambar !== -1) colLabels.push("Gambar");
+      if (iPromo !== -1) colLabels.push("Promo");
+      if (iTampil !== -1) colLabels.push("Tampilkan");
+      if (iKeputusan !== -1) colLabels.push("Evaluasi");
+
+      const out = [];
+      for (let r = headerIdx + 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const id = iId !== -1 ? String(cols[iId] || "").trim().toUpperCase() : "";
+        const nama = String(cols[iNama] || "").trim();
+        if (!nama || id === "TOTAL" || /\/\s*20\s*produk/i.test(nama)) continue;
+
+        const kode = iKode !== -1 ? String(cols[iKode] || "").trim().toUpperCase() : id;
+        out.push({
+          id: id || kode || ("ITEM-" + r),
+          kode: kode || id || ("#" + (out.length + 1)),
+          nama: nama,
+          niche: (iNiche !== -1 ? String(cols[iNiche] || "").trim() : "") || "Pilihan",
+          harga: iHarga !== -1 ? parsePriceNumber(cols[iHarga]) : 0,
+          rating: iRating !== -1 ? (parseFloat(String(cols[iRating] || "").replace(",", ".")) || 0) : 0,
+          link: iLink !== -1 ? safeUrl(cols[iLink]) : "",
+          link2: iLink2 !== -1 ? safeUrl(cols[iLink2]) : "",
+          gambar: iGambar !== -1 ? safeUrl(cols[iGambar]) : "",
+          promo: iPromo !== -1 ? String(cols[iPromo] || "").trim() : "",
+          status: iStatus !== -1 ? String(cols[iStatus] || "").trim() : "",
+          keputusan: iKeputusan !== -1 ? String(cols[iKeputusan] || "").trim() : "",
+          tampil: iTampil !== -1 ? String(cols[iTampil] || "").trim() : ""
+        });
+      }
+      return { items: out, detectedCols: colLabels.join(", ") };
+    }
+
+    function applyVisibilityRules(rawItems) {
+      const hasAnyRealLink = rawItems.some(p => !isPlaceholderLink(p.link) || !isPlaceholderLink(p.link2));
+      const hidePh =
+        CONFIG.HIDE_PLACEHOLDER_LINKS === true ||
+        (CONFIG.HIDE_PLACEHOLDER_LINKS === "auto" && hasAnyRealLink);
+
+      let hidden = 0;
+      const visible = rawItems.filter(p => {
+        if (!parseVisibilityFlag(p.tampil)) { hidden++; return false; }
+        if (CONFIG.AUTO_HIDE_DROPPED && /buang/i.test(p.keputusan)) { hidden++; return false; }
+        if (CONFIG.AUTO_HIDE_FAILED_FILTER && /ganti produk/i.test(p.status)) { hidden++; return false; }
+        const anyReal = !isPlaceholderLink(p.link) || !isPlaceholderLink(p.link2);
+        if (hidePh && !anyReal) { hidden++; return false; }
+        return true;
+      });
+      return { visible: visible, hidden: hidden };
+    }
+
+    function isWinnerProduct(p) {
+      return /winner/i.test(String(p.keputusan || ""));
+    }
+
+    function codeSortValue(p) {
+      const s = String(p.kode || p.id || "");
+      const m = s.match(/(\d+)/);
+      return m ? Number(m[1]) : 999999;
+    }
+
+    function sortProducts(items) {
+      const mode = document.getElementById("sortSelect").value;
+      const copy = items.slice();
+      copy.sort((a, b) => {
+        if (mode === "price_asc") {
+          return (a.harga || 999999999) - (b.harga || 999999999);
+        }
+        if (mode === "rating_desc") {
+          return (b.rating || 0) - (a.rating || 0);
+        }
+        if (mode === "default" && CONFIG.PIN_WINNERS_FIRST) {
+          const wa = isWinnerProduct(a) ? 0 : 1;
+          const wb = isWinnerProduct(b) ? 0 : 1;
+          if (wa !== wb) return wa - wb;
+        }
+        const ca = codeSortValue(a);
+        const cb = codeSortValue(b);
+        if (ca !== cb) return ca - cb;
+        return String(a.kode || a.nama).localeCompare(String(b.kode || b.nama));
+      });
+      return copy;
+    }
+
+    function renderPills(visibleItems) {
+      const pillsBox = document.getElementById("pills");
+      const niches = ["Semua"];
+      visibleItems.forEach(p => {
+        if (p.niche && !niches.includes(p.niche)) niches.push(p.niche);
+      });
+      if (!niches.includes(ACTIVE_NICHE)) ACTIVE_NICHE = "Semua";
+
+      pillsBox.innerHTML = niches.map(n => {
+        const cls = "pill" + (n === ACTIVE_NICHE ? " active" : "");
+        return '<button type="button" class="' + cls + '" data-niche="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>';
+      }).join("");
+
+      pillsBox.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ACTIVE_NICHE = btn.getAttribute("data-niche");
+          VISIBLE_LIMIT = CONFIG.PAGE_SIZE;
+          renderPills(visibleItems);
+          renderProducts();
+        });
+      });
+    }
+
+    function matchQuery(product, rawQuery) {
+      if (!rawQuery) return true;
+      const q = rawQuery.toLowerCase().trim();
+      const digitsOnly = q.replace(/[^0-9]/g, "");
+      const codeLower = String(product.kode || "").toLowerCase();
+      const codeDigits = codeLower.replace(/[^0-9]/g, "");
+      const haystack = (codeLower + " " + product.id + " " + product.nama + " " + product.niche + " " + product.promo).toLowerCase();
+      if (haystack.includes(q)) return true;
+      if (digitsOnly && codeDigits && Number(digitsOnly) === Number(codeDigits)) return true;
+      return false;
+    }
+
+    function renderDiagnostics() {
+      const panel = document.getElementById("diagPanel");
+      if (!DIAG_MODE) {
+        panel.classList.remove("show");
+        return;
+      }
+      panel.classList.add("show");
+      const warnHtml = (DIAGNOSTICS.urlWarning || DIAGNOSTICS.lastError)
+        ? '<div class="diag-warn">' + escapeHtml(DIAGNOSTICS.urlWarning || DIAGNOSTICS.lastError) + '</div>'
+        : "";
+      panel.innerHTML =
+        '<div class="diag-title"><span>Mode Cek Katalog (?cek=1)</span><button type="button" class="diag-btn" id="forceSyncBtn">Segarkan Sekarang</button></div>' +
+        '<ul class="diag-grid">' +
+          '<li><strong>Sumber aktif:</strong> ' + escapeHtml(DIAGNOSTICS.sourceType) + '</li>' +
+          '<li><strong>Sinkron terakhir:</strong> ' + escapeHtml(DIAGNOSTICS.lastSync) + '</li>' +
+          '<li><strong>Baris terbaca:</strong> ' + DIAGNOSTICS.rawCount + ' produk (' + DIAGNOSTICS.shownCount + ' tampil, ' + DIAGNOSTICS.hiddenCount + ' disembunyikan, ' + DIAGNOSTICS.winnerCount + ' winner)</li>' +
+          '<li><strong>Kolom dikenali:</strong> ' + escapeHtml(DIAGNOSTICS.detectedColumns) + '</li>' +
+        '</ul>' +
+        warnHtml;
+
+      const btn = document.getElementById("forceSyncBtn");
+      if (btn) btn.addEventListener("click", () => loadLiveData(true));
+    }
+
+    function renderProducts() {
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearBtn");
+      const listBox = document.getElementById("productList");
+      const countInfo = document.getElementById("countInfo");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+      const { visible, hidden } = applyVisibilityRules(ALL_PRODUCTS);
+      const q = input.value.trim();
+      clearBtn.classList.toggle("show", q.length > 0);
+
+      const filtered = sortProducts(visible.filter(p => {
+        const okNiche = ACTIVE_NICHE === "Semua" || p.niche === ACTIVE_NICHE;
+        return okNiche && matchQuery(p, q);
+      }));
+
+      DIAGNOSTICS.rawCount = ALL_PRODUCTS.length;
+      DIAGNOSTICS.hiddenCount = hidden;
+      DIAGNOSTICS.shownCount = visible.length;
+      DIAGNOSTICS.winnerCount = visible.filter(isWinnerProduct).length;
+
+      renderPills(visible);
+      renderDiagnostics();
+
+      countInfo.textContent = filtered.length + " produk ditampilkan";
+
+      if (!filtered.length) {
+        loadMoreBtn.style.display = "none";
+        listBox.innerHTML = '<div class="empty">Produk <strong>' + escapeHtml(q) + '</strong> tidak ditemukan.<br>Coba ketik dua digit kode seperti <strong>01</strong> atau pilih tab <strong>Semua</strong>.</div>';
+        return;
+      }
+
+      const sliceEnd = q ? filtered.length : Math.min(filtered.length, VISIBLE_LIMIT);
+      const pageItems = filtered.slice(0, sliceEnd);
+
+      listBox.innerHTML = pageItems.map(p => {
+        const url1 = safeUrl(p.link);
+        const url2 = safeUrl(p.link2);
+        const real1 = !isPlaceholderLink(url1);
+        const real2 = !isPlaceholderLink(url2);
+        const anyReal = real1 || real2;
+        const winner = isWinnerProduct(p);
+        const isHi = HIGHLIGHT_QUERY && matchQuery(p, HIGHLIGHT_QUERY) && q.length > 0;
+        const cardCls = "card" + (winner ? " winner" : "") + (isHi ? " highlight" : "") + (!anyReal ? " disabled" : "");
+
+        const imgUrl = safeUrl(p.gambar);
+        const thumbHtml = imgUrl
+          ? '<div class="thumb-wrap"><img class="thumb-img" src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(p.nama) + '" loading="lazy" data-fallback-code="' + escapeHtml(p.kode || p.id) + '"><div class="badge mini">' + escapeHtml(p.kode || p.id) + '</div></div>'
+          : '<div class="thumb-wrap"><div class="badge">' + escapeHtml(p.kode || p.id) + '</div></div>';
+
+        const flags = [];
+        if (winner) flags.push('<span class="flag-winner">&#9733; Favorit</span>');
+        if (p.promo) flags.push('<span class="flag-promo">' + escapeHtml(p.promo) + '</span>');
+        const flagsHtml = flags.length ? '<div class="flags">' + flags.join("") + '</div>' : "";
+
+        const priceTxt = formatRupiah(p.harga);
+        const ratingTxt = p.rating > 0 ? '<span class="rating">&#9733; ' + escapeHtml(p.rating.toFixed(1)) + '</span>' : "";
+        const metaParts = [
+          '<span class="chip">' + escapeHtml(p.niche) + '</span>',
+          priceTxt ? '<span class="price">Est. ' + escapeHtml(priceTxt) + '</span>' : "",
+          ratingTxt
+        ].filter(Boolean).join("");
+
+        if ((real1 && !real2) || (!real1 && real2)) {
+          const targetUrl = real1 ? url1 : url2;
+          const meta = getPlatformMeta(targetUrl, "Cek Produk");
+          return '<a class="' + cardCls + '" href="' + escapeHtml(targetUrl) + '" rel="noopener noreferrer sponsored">' +
+            thumbHtml +
+            '<div class="info">' + flagsHtml + '<div class="title">' + escapeHtml(p.nama) + '</div><div class="sub">' + metaParts + '</div></div>' +
+            '<div class="cta-col"><span class="cta ' + meta.cls + '">' + meta.label + '</span></div>' +
+          '</a>';
+        }
+
+        let ctaHtml = "";
+        if (real1 && real2) {
+          const m1 = getPlatformMeta(url1, "Link 1");
+          const m2 = getPlatformMeta(url2, "Link 2");
+          ctaHtml =
+            '<div class="cta-col">' +
+              '<a class="cta ' + m1.cls + '" href="' + escapeHtml(url1) + '" rel="noopener noreferrer sponsored">' + m1.label + '</a>' +
+              '<a class="cta ' + m2.cls + '" href="' + escapeHtml(url2) + '" rel="noopener noreferrer sponsored">' + m2.label + '</a>' +
+            '</div>';
+        } else {
+          ctaHtml = '<div class="cta-col"><div class="cta pending">Belum Diisi</div></div>';
+        }
+
+        return '<div class="' + cardCls + '">' +
+          thumbHtml +
+          '<div class="info">' + flagsHtml + '<div class="title">' + escapeHtml(p.nama) + '</div><div class="sub">' + metaParts + '</div></div>' +
+          ctaHtml +
+        '</div>';
+      }).join("");
+
+      listBox.querySelectorAll("img[data-fallback-code]").forEach(img => {
+        img.addEventListener("error", () => {
+          const wrap = img.parentElement;
+          const code = img.getAttribute("data-fallback-code") || "";
+          if (wrap) wrap.innerHTML = '<div class="badge">' + escapeHtml(code) + '</div>';
+        }, { once: true });
+      });
+
+      const remaining = filtered.length - pageItems.length;
+      if (remaining > 0) {
+        loadMoreBtn.style.display = "block";
+        loadMoreBtn.textContent = "Tampilkan " + remaining + " produk lainnya";
+      } else {
+        loadMoreBtn.style.display = "none";
+      }
+    }
+
+    function readCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        if (obj && Array.isArray(obj.items) && obj.items.length > 0) return obj;
+      } catch (e) {}
+      return null;
+    }
+
+    function writeCache(items, detectedCols, sourceUrl) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          items: items,
+          detectedCols: detectedCols,
+          sourceUrl: sourceUrl,
+          savedAt: new Date().toLocaleString("id-ID")
+        }));
+      } catch (e) {}
+    }
+
+    function setSyncBadge(text, state) {
+      document.getElementById("syncStatus").textContent = text;
+      const dot = document.getElementById("statusDot");
+      dot.className = "dot" + (state ? " " + state : "");
+    }
+
+    async function loadLiveData(forceBypass) {
+      const normalized = normalizeDataUrl(CONFIG.DATA_SOURCE_URL);
+      DIAGNOSTICS.urlWarning = normalized.warning;
+      DIAGNOSTICS.lastError = "";
+
+      if (!normalized.url) {
+        DIAGNOSTICS.sourceType = "Data Bawaan Lokal (DATA_SOURCE_URL kosong)";
+        DIAGNOSTICS.detectedColumns = "Skema default 20 produk";
+        setSyncBadge("Data lokal", "");
+        renderProducts();
+        return;
+      }
+
+      setSyncBadge("Sinkronisasi...", "syncing");
+      try {
+        const sep = normalized.url.includes("?") ? "&" : "?";
+        const bust = forceBypass ? Date.now() : Math.floor(Date.now() / 60000);
+        const res = await fetch(normalized.url + sep + "_t=" + bust, { cache: "no-store" });
+        if (!res.ok) throw new Error("Gagal mengambil data (HTTP " + res.status + ")");
+        const txt = await res.text();
+        const mapped = mapRowsToProducts(txt);
+        if (mapped.items.length > 0) {
+          ALL_PRODUCTS = mapped.items;
+          DIAGNOSTICS.sourceType = normalized.url.toLowerCase().includes(".json") ? "Live JSON" : "Live Google Sheets CSV";
+          DIAGNOSTICS.detectedColumns = mapped.detectedCols;
+          DIAGNOSTICS.lastSync = new Date().toLocaleString("id-ID");
+          writeCache(mapped.items, mapped.detectedCols, normalized.url);
+          setSyncBadge("Live", "");
+          renderProducts();
+        } else {
+          DIAGNOSTICS.lastError = "Data terunduh tetapi belum ada baris produk valid (" + mapped.detectedCols + ").";
+          setSyncBadge("Cek format", "offline");
+          renderDiagnostics();
+        }
+      } catch (err) {
+        DIAGNOSTICS.lastError = String(err && err.message ? err.message : err);
+        setSyncBadge("Mode cache", "offline");
+        renderDiagnostics();
+      }
+    }
+
+    function init() {
+      if (CONFIG.ACCENT_COLOR) {
+        document.documentElement.style.setProperty("--accent", CONFIG.ACCENT_COLOR);
+      }
+      document.getElementById("siteTag").textContent = CONFIG.SITE_TAG;
+      document.getElementById("siteTitle").textContent = CONFIG.SITE_TITLE;
+      document.getElementById("siteSubtitle").textContent = CONFIG.SITE_SUBTITLE;
+
+      const normInit = normalizeDataUrl(CONFIG.DATA_SOURCE_URL);
+      const cached = readCache();
+      if (cached && normInit.url && cached.sourceUrl === normInit.url) {
+        ALL_PRODUCTS = cached.items;
+        DIAGNOSTICS.sourceType = "Cache Tersimpan (menunggu pembaruan...)";
+        DIAGNOSTICS.detectedColumns = cached.detectedCols || "-";
+        DIAGNOSTICS.lastSync = cached.savedAt || "-";
+      } else {
+        ALL_PRODUCTS = FALLBACK_PRODUCTS.slice();
+      }
+
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearBtn");
+      const sortSelect = document.getElementById("sortSelect");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get("kode") || params.get("q") || params.get("no") || "";
+      const nicheParam = params.get("niche") || params.get("kategori") || "";
+      if (nicheParam) ACTIVE_NICHE = nicheParam.trim();
+      if (qParam) {
+        input.value = qParam.trim();
+        HIGHLIGHT_QUERY = qParam.trim();
+      }
+
+      input.addEventListener("input", () => {
+        VISIBLE_LIMIT = CONFIG.PAGE_SIZE;
+        renderProducts();
+      });
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        HIGHLIGHT_QUERY = "";
+        renderProducts();
+        input.focus();
+      });
+      sortSelect.addEventListener("change", renderProducts);
+      loadMoreBtn.addEventListener("click", () => {
+        VISIBLE_LIMIT += CONFIG.PAGE_SIZE;
+        renderProducts();
+      });
+
+      renderProducts();
+      loadLiveData(DIAG_MODE);
+
+      if (CONFIG.AUTO_REFRESH_MINUTES > 0) {
+        setInterval(() => {
+          if (!document.hidden && CONFIG.DATA_SOURCE_URL) loadLiveData(false);
+        }, CONFIG.AUTO_REFRESH_MINUTES * 60 * 1000);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
