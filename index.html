@@ -472,11 +472,14 @@
       //              otomatis disembunyikan agar pengunjung hanya melihat link aktif.
       //              Jika semua masih contoh (saat uji awal), semua tetap ditampilkan.
       //    - Bisa diganti menjadi true (selalu sembunyikan) atau false (selalu tampilkan).
-      HIDE_PLACEHOLDER_LINKS: "false",
+      HIDE_PLACEHOLDER_LINKS: "auto",
 
       //    Otomatis sembunyikan produk berstatus "BUANG" dari evaluasi Apps Script
-      //    atau yang kolom opsional "Tampilkan"-nya diisi TIDAK / NONAKTIF / ARSIP / 0
-      AUTO_HIDE_DROPPED: false,
+      AUTO_HIDE_DROPPED: true,
+
+      //    Gunakan kolom opsional "Tampilkan" (hanya mencocokkan nama kolom khusus
+      //    seperti "Tampilkan", "Tampil Katalog", atau "Visible" — aman dari kolom "Video Tayang")
+      USE_TAMPIL_COLUMN: true,
 
       //    Otomatis sembunyikan produk yang kolom Status Filter Radar-nya "GANTI PRODUK"
       AUTO_HIDE_FAILED_FILTER: false,
@@ -796,7 +799,7 @@
     // =========================================================================
     // ENGINE KATALOG DINAMIS (MENDUKUNG CSV , / ; / TAB & JSON)
     // =========================================================================
-    const CACHE_KEY = "katalog_bio_live_cache_v2";
+    const CACHE_KEY = "katalog_bio_live_cache_v3";
     const DIAG_MODE = new URLSearchParams(window.location.search).get("cek") === "1";
 
     let ALL_PRODUCTS = [];
@@ -812,6 +815,7 @@
       hiddenCount: 0,
       shownCount: 0,
       winnerCount: 0,
+      hiddenReasons: "",
       lastError: ""
     };
 
@@ -1015,29 +1019,31 @@
       const iHarga = findColIndex(hdr, ["harga jual", "est. harga", "harga", "price"], ["komisi", "margin"]);
       const iRating = findColIndex(hdr, ["rating toko", "rating"]);
       const iKode = findColIndex(hdr, ["kode katalog", "kode bio", "catalog_code", "kode", "code"]);
-      const iLink = findColIndex(hdr, ["link affiliate", "link shopee", "link produk", "link utama", "shopee", "url", "link"], ["kode link", "link tiktok", "link 2"]);
+      const iLink = findColIndex(hdr, ["link affiliate", "link shopee", "link produk", "link utama", "shopee", "url", "link"], ["kode link", "link tiktok", "link 2", "foto", "gambar", "image", "status"]);
       const iLink2 = findColIndex(hdr, ["link tiktok", "keranjang tiktok", "link 2", "link cadangan", "tiktok"]);
-      const iGambar = findColIndex(hdr, ["foto url", "gambar url", "url gambar", "thumbnail", "gambar", "foto", "image"]);
-      const iPromo = findColIndex(hdr, ["promo", "badge", "label", "diskon", "catatan"]);
+      const iGambar = findColIndex(hdr, ["gambar url", "foto url", "url gambar", "url foto", "thumbnail url", "thumbnail", "image url", "image", "foto produk", "gambar produk"], ["sumber", "status", "folder", "catatan"]);
+      const iPromo = findColIndex(hdr, ["promo", "badge", "label diskon", "diskon"]);
       const iStatus = findColIndex(hdr, ["status filter", "status radar", "status"]);
       const iKeputusan = findColIndex(hdr, ["keputusan evaluasi", "keputusan", "evaluasi"]);
-      const iTampil = findColIndex(hdr, ["tampilkan", "aktif", "visible", "publish", "tayang"]);
+      // Ketat: JANGAN cocokkan kata "tayang", "aktif", atau "publish" agar kolom seperti "Jml Video Tayang = 0" tidak menyembunyikan produk
+      const iTampil = findColIndex(hdr, ["tampilkan", "tampil katalog", "tampil_katalog", "visible", "show_in_catalog"], ["video", "jml", "jumlah", "total", "status", "jadwal", "tanggal", "tgl"]);
 
       if (iNama === -1) return { items: [], detectedCols: "Header tidak dikenali: " + hdrRaw.slice(0, 6).join(", ") };
 
       const colLabels = [];
-      if (iId !== -1) colLabels.push("ID");
-      if (iKode !== -1) colLabels.push("Kode");
-      colLabels.push("Nama");
-      if (iNiche !== -1) colLabels.push("Kategori");
-      if (iHarga !== -1) colLabels.push("Harga");
-      if (iRating !== -1) colLabels.push("Rating");
-      if (iLink !== -1) colLabels.push("Link");
-      if (iLink2 !== -1) colLabels.push("Link2/TikTok");
-      if (iGambar !== -1) colLabels.push("Gambar");
-      if (iPromo !== -1) colLabels.push("Promo");
-      if (iTampil !== -1) colLabels.push("Tampilkan");
-      if (iKeputusan !== -1) colLabels.push("Evaluasi");
+      const addLabel = (lbl, idx) => { if (idx !== -1) colLabels.push(lbl + ' ("' + hdrRaw[idx] + '")'); };
+      addLabel("ID", iId);
+      addLabel("Kode", iKode);
+      addLabel("Nama", iNama);
+      addLabel("Kategori", iNiche);
+      addLabel("Harga", iHarga);
+      addLabel("Rating", iRating);
+      addLabel("Link", iLink);
+      addLabel("Link2/TikTok", iLink2);
+      addLabel("Gambar", iGambar);
+      addLabel("Promo", iPromo);
+      addLabel("Tampilkan", iTampil);
+      addLabel("Evaluasi", iKeputusan);
 
       const out = [];
       for (let r = headerIdx + 1; r < rows.length; r++) {
@@ -1066,6 +1072,13 @@
       return { items: out, detectedCols: colLabels.join(", ") };
     }
 
+    function isDroppedProduct(keputusan) {
+      const k = String(keputusan || "").trim().toUpperCase();
+      if (!k) return false;
+      // Hanya sembunyikan jika keputusan benar-benar BUANG/DROP (bukan kalimat catatan panjang)
+      return k === "BUANG" || /^BUANG/.test(k) || /^DROP/.test(k);
+    }
+
     function applyVisibilityRules(rawItems) {
       const hasAnyRealLink = rawItems.some(p => !isPlaceholderLink(p.link) || !isPlaceholderLink(p.link2));
       const hidePh =
@@ -1073,15 +1086,21 @@
         (CONFIG.HIDE_PLACEHOLDER_LINKS === "auto" && hasAnyRealLink);
 
       let hidden = 0;
+      const reasons = { tampil: 0, buang: 0, filter: 0, placeholder: 0 };
       const visible = rawItems.filter(p => {
-        if (!parseVisibilityFlag(p.tampil)) { hidden++; return false; }
-        if (CONFIG.AUTO_HIDE_DROPPED && /buang/i.test(p.keputusan)) { hidden++; return false; }
-        if (CONFIG.AUTO_HIDE_FAILED_FILTER && /ganti produk/i.test(p.status)) { hidden++; return false; }
+        if (CONFIG.USE_TAMPIL_COLUMN && !parseVisibilityFlag(p.tampil)) { hidden++; reasons.tampil++; return false; }
+        if (CONFIG.AUTO_HIDE_DROPPED && isDroppedProduct(p.keputusan)) { hidden++; reasons.buang++; return false; }
+        if (CONFIG.AUTO_HIDE_FAILED_FILTER && /ganti produk/i.test(p.status)) { hidden++; reasons.filter++; return false; }
         const anyReal = !isPlaceholderLink(p.link) || !isPlaceholderLink(p.link2);
-        if (hidePh && !anyReal) { hidden++; return false; }
+        if (hidePh && !anyReal) { hidden++; reasons.placeholder++; return false; }
         return true;
       });
-      return { visible: visible, hidden: hidden };
+      const rParts = [];
+      if (reasons.tampil) rParts.push("kolom Tampilkan=" + reasons.tampil);
+      if (reasons.buang) rParts.push("Evaluasi BUANG=" + reasons.buang);
+      if (reasons.filter) rParts.push("Filter Ganti=" + reasons.filter);
+      if (reasons.placeholder) rParts.push("Link contoh=" + reasons.placeholder);
+      return { visible: visible, hidden: hidden, reasonText: rParts.join(", ") };
     }
 
     function isWinnerProduct(p) {
@@ -1167,7 +1186,7 @@
         '<ul class="diag-grid">' +
           '<li><strong>Sumber aktif:</strong> ' + escapeHtml(DIAGNOSTICS.sourceType) + '</li>' +
           '<li><strong>Sinkron terakhir:</strong> ' + escapeHtml(DIAGNOSTICS.lastSync) + '</li>' +
-          '<li><strong>Baris terbaca:</strong> ' + DIAGNOSTICS.rawCount + ' produk (' + DIAGNOSTICS.shownCount + ' tampil, ' + DIAGNOSTICS.hiddenCount + ' disembunyikan, ' + DIAGNOSTICS.winnerCount + ' winner)</li>' +
+          '<li><strong>Baris terbaca:</strong> ' + DIAGNOSTICS.rawCount + ' produk (' + DIAGNOSTICS.shownCount + ' tampil, ' + DIAGNOSTICS.hiddenCount + ' disembunyikan' + (DIAGNOSTICS.hiddenReasons ? ' — ' + escapeHtml(DIAGNOSTICS.hiddenReasons) : '') + ', ' + DIAGNOSTICS.winnerCount + ' winner)</li>' +
           '<li><strong>Kolom dikenali:</strong> ' + escapeHtml(DIAGNOSTICS.detectedColumns) + '</li>' +
         '</ul>' +
         warnHtml;
@@ -1183,7 +1202,7 @@
       const countInfo = document.getElementById("countInfo");
       const loadMoreBtn = document.getElementById("loadMoreBtn");
 
-      const { visible, hidden } = applyVisibilityRules(ALL_PRODUCTS);
+      const { visible, hidden, reasonText } = applyVisibilityRules(ALL_PRODUCTS);
       const q = input.value.trim();
       clearBtn.classList.toggle("show", q.length > 0);
 
@@ -1194,6 +1213,7 @@
 
       DIAGNOSTICS.rawCount = ALL_PRODUCTS.length;
       DIAGNOSTICS.hiddenCount = hidden;
+      DIAGNOSTICS.hiddenReasons = reasonText;
       DIAGNOSTICS.shownCount = visible.length;
       DIAGNOSTICS.winnerCount = visible.filter(isWinnerProduct).length;
 
